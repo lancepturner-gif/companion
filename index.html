@@ -7,10 +7,25 @@
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/png" href="./compass.png" />
     <title>Characters · Companion</title>
-    <script type="module" crossorigin src="./assets/index-DJn9yu24.js"></script>
+    <style>html{background:#0b0a0f}#starting{color:#efe6d2;text-align:center;max-width:34rem;margin:20vh auto 0;padding:0 1.5rem;font:1.125rem/1.6 system-ui,sans-serif}#starting button{color:#fff;font:inherit;cursor:pointer;background:#9c2233;border:1px solid #d9a441;border-radius:4px;padding:.7rem 1.4rem}</style>
+    <script>
+      // If the app itself can't download, try once more, then explain. React replaces #starting when it draws.
+      addEventListener('error', function (event) {
+        var box = document.getElementById('starting')
+        if (!box || !event.target || event.target.tagName !== 'SCRIPT') return
+        var tried = true
+        try { tried = !!sessionStorage.getItem('retried'); sessionStorage.setItem('retried', 'yes') } catch (e) {}
+        if (!tried) { setTimeout(function () { location.reload() }, 1500); return }
+        try { sessionStorage.removeItem('retried') } catch (e) {}
+        box.setAttribute('role', 'alert')
+        box.innerHTML = '<p><strong>Companion didn’t load.</strong></p><p>Your saved characters are still in this browser. Check your connection, then reload.</p><button>Reload</button>'
+        box.querySelector('button').onclick = function () { location.reload() }
+      }, true)
+    </script>
+    <script type="module" crossorigin src="./assets/index-pkPSfOgC.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-HWiGMxZl.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="starting"><p>Opening Companion…</p></div></div>
   </body>
 </html>
